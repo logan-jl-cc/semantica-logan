@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`ConnectivityAnalyzer.identify_bridges()` reported edges on cycles as bridges** (fixes #2330): the check removed every edge into the tested edge's target and compared against a fixed component count. It now removes only the tested edge in both directions and compares with the graph's original component count, so cycles report no bridges and already disconnected graphs do not make every edge a bridge. Regression tests cover cycles, pendant links, isolated nodes, NetworkX input and the `analyze_connectivity(method="bridges")` / `analyze_graph_structure()` callers.
+
 - **soupsieve 2.9.2 → 4.1.1 and tornado 6.6 → 6.6.1 clear the remaining audit advisories** (supersedes #2257, #2260; fixes #2251): soupsieve 4.0.0 fixes CVE-2026-126190 and 2.10.0 fixes CVE-2026-126192, and every soupsieve 4.x release declares `requires-python >=3.11.5`, so the project floor moves with the bump. Only the two packages and the two pre-3.11 backports (`async-timeout`, `tomli`) change in `requirements-ci.txt`, and `uv.lock` is regenerated from the same target.
 
 - **Failed identical-input BridgeAxiom retries could report provenance as recorded** (fixes #2154)
