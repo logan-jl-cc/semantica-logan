@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Template step overrides leaked into the registered template** (fixes #2331): `create_pipeline_from_template()` applied per-step overrides by updating the template's shared config dictionary, so every pipeline created afterwards inherited the first caller's overrides. Overrides are now merged into a copy, leaving the template unchanged. Regression tests check that the template keeps its defaults and that a later override-free creation is unaffected.
+
 - **soupsieve 2.9.2 → 4.1.1 and tornado 6.6 → 6.6.1 clear the remaining audit advisories** (supersedes #2257, #2260; fixes #2251): soupsieve 4.0.0 fixes CVE-2026-126190 and 2.10.0 fixes CVE-2026-126192, and every soupsieve 4.x release declares `requires-python >=3.11.5`, so the project floor moves with the bump. Only the two packages and the two pre-3.11 backports (`async-timeout`, `tomli`) change in `requirements-ci.txt`, and `uv.lock` is regenerated from the same target.
 
 - **Failed identical-input BridgeAxiom retries could report provenance as recorded** (fixes #2154)
