@@ -46,6 +46,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **`create_version()` nested the version IRI when the ontology dict was reused** (fixes #2333): the method writes the versioned IRI back into the caller's dictionary, and `_generate_versioned_iri()` then treated the previous `/v<version>` segment as part of the base URI, producing `…/v1.0/v2.0`. A trailing version segment is now replaced instead of appended to. Regression tests cover the reused-dict case, repeating the same version and a base URI without a version segment.
+
 - **soupsieve 2.9.2 → 4.1.1 and tornado 6.6 → 6.6.1 clear the remaining audit advisories** (supersedes #2257, #2260; fixes #2251): soupsieve 4.0.0 fixes CVE-2026-126190 and 2.10.0 fixes CVE-2026-126192, and every soupsieve 4.x release declares `requires-python >=3.11.5`, so the project floor moves with the bump. Only the two packages and the two pre-3.11 backports (`async-timeout`, `tomli`) change in `requirements-ci.txt`, and `uv.lock` is regenerated from the same target.
 
 - **Failed identical-input BridgeAxiom retries could report provenance as recorded** (fixes #2154)

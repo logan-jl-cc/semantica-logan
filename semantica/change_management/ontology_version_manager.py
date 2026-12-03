@@ -171,6 +171,14 @@ class VersionManager:
         suffix = f"/v{version}"
         if base_uri.endswith(suffix):
             return base_uri
+
+        # create_version() writes the versioned IRI back into the caller's
+        # ontology, so a reused dict brings "/v..." along. Treat a trailing
+        # "/v<version>" segment as a previous version, not as part of the
+        # base, instead of nesting "…/v1.0/v2.0".
+        head, sep, tail = base_uri.rpartition("/v")
+        if sep and tail and "/" not in tail:
+            base_uri = head
         return f"{base_uri}{suffix}"
 
     def generate_element_iri(
